@@ -9,15 +9,14 @@ jobs:
   publish-npm-registry:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org/
       - run: npm install
       - run: npm run build
       - run: npm run test
-      - run: cd dist
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{secrets.npm_token}}
@@ -26,10 +25,10 @@ jobs:
   publish-github-registry:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://npm.pkg.github.com/
       - run: npm install
       - run: npm run build
@@ -38,7 +37,6 @@ jobs:
         run: |
           sed -i 's/"name": "is-twentyfive"/"name": "@SnippetSH\/is-twentyfive"/' package.json
 
-      - run: cd dist
       - name: Publish to GitHub Packages
         run: npm publish --registry=https://npm.pkg.github.com/
         env:

@@ -6,14 +6,17 @@ export interface IIs {
     within: (y: number) => {
         twentyFive: () => boolean;
     };
+    squared: IIs;
+    sum: IIs;
+    half: IIs;
     not: IIs;
 }
-export declare function is(n: number | number[] | object | string): IIs;
+export declare function is(n: number | bigint | number[] | object | string): IIs;
 interface IMake {
     number: () => number;
-    string: (n: boolean | null) => string;
-    array: (n: number | null) => number[];
-    object: (n: number | null) => {
+    string: (n?: boolean | null) => string;
+    array: (n?: number | null) => number[];
+    object: (n?: number | null) => {
         [key: number]: number;
     };
 }
