@@ -17,12 +17,26 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
-      # Trusted Publishing needs npm 11.5.1 or newer
+      # Staged publishing needs npm 11.15.0 or newer
       - run: npm install -g npm@latest
       - run: npm install
       - run: npm run build
       - run: npm run test
-      - run: npm publish
+
+      # Every push to main runs this workflow: skip versions already on npm
+      - name: Check if this version is already published
+        id: check
+        run: |
+          SPEC="$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")"
+          if npm view "$SPEC" version >/dev/null 2>&1; then
+            echo "$SPEC is already published, skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Stages the package; approve it on npmjs.com (2FA) to actually publish
+      - name: Stage publish to npm
+        if: steps.check.outputs.skip != 'true'
+        run: npm stage publish
 
 
   publish-github-registry:
@@ -43,7 +57,20 @@ jobs:
         run: |
           sed -i 's/"name": "is-twentyfive"/"name": "@SnippetSH\/is-twentyfive"/' package.json
 
+      # Every push to main runs this workflow: skip versions already on GitHub Packages
+      - name: Check if this version is already published
+        id: check
+        run: |
+          SPEC="$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")"
+          if npm view "$SPEC" version --registry=https://npm.pkg.github.com/ >/dev/null 2>&1; then
+            echo "$SPEC is already published, skipping"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Publish to GitHub Packages
+        if: steps.check.outputs.skip != 'true'
         run: npm publish --registry=https://npm.pkg.github.com/
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

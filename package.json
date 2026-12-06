@@ -7,13 +7,9 @@
     "test": "tsx src/test.ts",
     "build": "tsc"
   },
-  "keywords": [
-    "isTwentyFive",
-    "typescript"
-  ],
   "author": "r_seung_h",
   "license": "MIT",
-  "description": "",
+  "description": "Check if anything is twenty-five. Numbers, strings (\"twenty-five\", \"0x19\"), bigints, arrays and objects, with chainable not / roughly / within / squared / sum / half.",
   "devDependencies": {
     "@types/node": "^24.19.4",
     "tsx": "^4.23.15",
@@ -28,5 +24,22 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/SnippetSH/is-twentyfive"
-  }
+  },
+  "homepage": "https://github.com/SnippetSH/is-twentyfive#readme",
+  "bugs": {
+    "url": "https://github.com/SnippetSH/is-twentyfive/issues"
+  },
+  "keywords": [
+    "twentyfive",
+    "twenty-five",
+    "25",
+    "is-twentyfive",
+    "isTwentyFive",
+    "number",
+    "check",
+    "validation",
+    "fun",
+    "joke",
+    "typescript"
+  ]
 }
